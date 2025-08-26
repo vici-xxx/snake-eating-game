@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>贪吃蛇 Snake</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <h1>贪吃蛇</h1>
+        <div class="scoreboard">
+          <span>分数: <strong id="score">0</strong></span>
+          <span>最高: <strong id="highScore">0</strong></span>
+        </div>
+      </header>
+
+      <main class="board-wrapper">
+        <canvas id="board" width="480" height="480" aria-label="Game board" role="img"></canvas>
+        <button id="canvasStartBtn" class="canvas-start">开始</button>
+        <div class="overlay" id="overlay" hidden>
+          <div class="dialog">
+            <h2 id="overlayTitle">开始游戏</h2>
+            <p class="desc" id="overlayDesc">使用方向键/WASD 控制，或在手机上滑动。</p>
+            <div class="controls">
+              <button id="restartBtn" hidden>重新开始</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="bottombar">
+        <div class="settings">
+          <label for="speedRange">速度</label>
+          <input id="speedRange" type="range" min="50" max="200" step="10" value="110" />
+          <span id="speedLabel">中 (110ms)</span>
+          <button id="pauseBtn" disabled>暂停</button>
+        </div>
+        <div class="touch-controls" id="touchControls" aria-label="Touch controls">
+          <button data-dir="up">▲</button>
+          <div class="middle">
+            <button data-dir="left">◀</button>
+            <button data-dir="right">▶</button>
+          </div>
+          <button data-dir="down">▼</button>
+        </div>
+      </footer>
+
+      <section class="helpbar">
+        <h3>玩法说明</h3>
+        <ul>
+          <li>使用方向键或 WASD 控制移动；手机可滑动或点方向键</li>
+          <li>吃到红色食物加分并变长，碰墙或碰到自己则结束</li>
+          <li>下方滑动条可调节移动速度；空格键可暂停/继续</li>
+          <li>结算弹窗会显示本局分数，并可重新开始</li>
+        </ul>
+      </section>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+  </html>
+
+
